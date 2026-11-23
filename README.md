@@ -30,7 +30,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 
 | To change | Open this file |
 | --- | --- |
-| The name, the line under it, the about paragraphs, what is offered, the contact links, the colours, the footer | [`src/data/site.ts`](./src/data/site.ts) |
+| The name, the line under it, the about paragraphs, what is offered, the contact links, the colours, the footer, the small words on buttons | [`src/data/site.ts`](./src/data/site.ts) |
 | The list of work | [`src/data/work.ts`](./src/data/work.ts) |
 | The list of pictures (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |
 
