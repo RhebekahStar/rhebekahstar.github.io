@@ -1,7 +1,7 @@
-Icons in this folder are from Lucide (https://lucide.dev), lucide-static v0.460.0,
-recoloured with a fuchsia stroke (#c026d3) so they read in both GitHub themes. octagon.svg is drawn
-for ORG in the same style. The SOP template carries the proposals set plus 45 more from the same release
-(git-pull-request, git-merge, list-checks, square-kanban, workflow, …), fetched 2026-11-01.
+Icons in this folder are from Lucide (https://lucide.dev), lucide-static v0.460.0, fetched 2026-11-01,
+recoloured with a fuchsia stroke (#c026d3) so they read in both GitHub themes. They are the small
+pictures beside the headings of this repository's README. Nothing in this folder was drawn for this home:
+every file here is a Lucide icon, and the licence below covers each one.
 
 ISC License
 
