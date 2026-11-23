@@ -7,6 +7,11 @@
  *               (ready, indexable, supportAddress)
  *   work.ts     the list of work (empty until someone fills it)
  *   gallery.ts  the list of pictures (empty until someone fills it)
+ *
+ * The about, offer and links lists below each hold an example line that starts
+ * with two slashes (//). A line that starts with // is a note and does not show
+ * on the site. To use an example, remove the two slashes at its start, then
+ * change the words between the quote marks.
  */
 
 export interface SiteLink {
@@ -57,7 +62,12 @@ export interface Site {
     support: string;
     empty: string;
   };
-  holding: { title: string; lines: string[] };
+  holding: {
+    title: string;
+    lines: string[];
+    /** Who set the place up. {name} in the line is filled with a link to `by`. */
+    gift: { line: string; by: { name: string; href: string } };
+  };
   notFound: { title: string; line: string; back: string };
   footer: string;
   ui: {
@@ -86,17 +96,17 @@ export const site: Site = {
   /* One line under the name. Empty until its owner writes it. */
   tagline: "",
 
-  /* The about section: one entry per paragraph. */
+  /* The about section: one entry per paragraph. Remove the two slashes to use the example. */
   about: [
     // "A first paragraph, in the owner's own words.",
   ],
 
-  /* What is offered: a short title and a sentence or two for each. */
+  /* What is offered: a short title and a sentence or two for each. Remove the two slashes to use the example. */
   offer: [
     // { title: "A thing on offer", text: "What it is, said plainly." },
   ],
 
-  /* The contact page is these links and nothing else. There is no form. */
+  /* The contact page is these links and nothing else. There is no form. Remove the two slashes to use the example. */
   links: [
     // { label: "A place to find me", href: "https://example.org/", note: "Optional: one short line." },
   ],
@@ -117,9 +127,12 @@ export const site: Site = {
   /* false = every address shows the one quiet holding page. Change to true to show the real sections. */
   ready: false,
 
-  /* The owner's own wallet address. While this is empty, the support panel does not appear at all. */
+  /*
+   * The owner's own wallet address, and the network it is on. The support panel
+   * appears only when both are filled in, so nobody sends to the wrong network.
+   * While either one is empty, the panel is not on the site at all.
+   */
   supportAddress: "",
-  /* Which network that address is on, so nobody sends to the wrong one. */
   supportNetwork: "",
   /* Optional: one plain line of the owner's own, shown above the address. */
   supportNote: "",
@@ -140,10 +153,14 @@ export const site: Site = {
   holding: {
     title: "A place is being kept here.",
     lines: [
+      "A website should sound like the person it speaks for, so this one waits for Rhebe.",
       "Nothing is asked of anyone, and nothing is expected.",
-      "A website should sound like the person it speaks for. So this one waits for her.",
-      "The first step is a conversation. Until then, the page stays quiet.",
     ],
+    /* Leave {name} as it is: the site puts the link there. */
+    gift: {
+      line: "{name}, a friend, set this place up as a gift. Nothing here speaks for Rhebe yet, and Rhebe decides what stays.",
+      by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
+    },
   },
 
   /* The page shown for an address that does not exist. */
@@ -153,7 +170,7 @@ export const site: Site = {
     back: "Go to the front page",
   },
 
-  /* The one line at the foot of every page. */
+  /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */
   footer: "This place was set up as a gift. The person it is for decides what stays.",
 
   /*

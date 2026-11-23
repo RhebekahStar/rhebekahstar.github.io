@@ -3,7 +3,7 @@ import Holding from "@/components/Holding";
 import PageTitle from "@/components/PageTitle";
 import EmptyNote from "@/components/EmptyNote";
 import Contact from "@/components/sections/Contact";
-import Support from "@/components/sections/Support";
+import Support, { supportShown } from "@/components/sections/Support";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = site.ready ? { title: site.labels.contact } : {};
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageTitle title={site.labels.contact} />
       <Contact titleHidden />
       <Support />
-      {site.links.length === 0 && site.supportAddress.trim() === "" ? <EmptyNote /> : null}
+      {site.links.length === 0 && !supportShown ? <EmptyNote /> : null}
     </>
   );
 }

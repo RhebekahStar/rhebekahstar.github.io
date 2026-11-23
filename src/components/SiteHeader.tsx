@@ -23,7 +23,7 @@ export default function SiteHeader() {
             <Link href="/" className="font-display text-xl">
               {site.name}
             </Link>
-            <NavLinks links={links} />
+            <NavLinks links={links} label={site.ui.menu} />
           </>
         ) : (
           <p className="text-sm text-ink-soft">{site.organisation}</p>
