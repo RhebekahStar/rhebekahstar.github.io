@@ -157,7 +157,74 @@
     text-decoration-thickness: 2px;
   }
 
-  /* The picture viewer covers the whole screen, dark in both schemes. */
+  /*
+   * The gallery: rows of pictures that keep their own shapes. Each cell starts
+   * as wide as its picture would be at the row height (--row), and the cells in
+   * a row then share the spare width in proportion to their shapes, so every
+   * picture in a row ends up the same height. The ::after takes the spare width
+   * of the last row, so a short last row is not stretched.
+   */
+  .gallery-rows {
+    --row: 8rem;
+    --gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+  }
+
+  .gallery-rows::after {
+    content: "";
+    flex: 999 1 0;
+  }
+
+  .gallery-cell {
+    flex: var(--ratio) 1 calc(var(--row) * var(--ratio));
+    min-width: 0;
+  }
+
+  .gallery-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+
+  .gallery-open:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .gallery-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .gallery-open:hover .gallery-thumb {
+    opacity: 0.88;
+  }
+
+  @media (min-width: 40rem) {
+    .gallery-rows {
+      --row: 13rem;
+      --gap: 0.75rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .gallery-rows {
+      --row: 15.5rem;
+    }
+  }
+
+  /*
+   * The picture viewer covers the whole screen, dark in both schemes. Three
+   * rows: the count and close button, the picture, the caption. The caption
+   * row has a fixed height, so the picture's row never changes size, and the
+   * previous and next buttons, pinned to its middle, never move.
+   */
   .lightbox {
     width: 100vw;
     max-width: 100vw;
@@ -166,12 +233,81 @@
     margin: 0;
     padding: 0;
     border: 0;
+    overflow: hidden;
     background: color-mix(in oklab, var(--night) 96%, transparent);
     color: var(--tone-tint);
   }
 
   .lightbox::backdrop {
     background: var(--night);
+  }
+
+  .lightbox-frame {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100%;
+  }
+
+  .lightbox-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem 0.5rem;
+  }
+
+  .lightbox-count {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in oklab, var(--tone-tint) 78%, transparent);
+  }
+
+  .lightbox-stage {
+    position: relative;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* The ground is pinned to the stage, so the picture inside it can be sized to fit. */
+  .lightbox-ground {
+    position: absolute;
+    inset: 0.5rem 5.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-picture {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .lightbox-caption {
+    height: 6.75rem;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 62ch;
+    margin-inline: auto;
+    padding: 0.75rem 1.5rem 1.25rem;
+    text-align: center;
+  }
+
+  .lightbox-title {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .lightbox-words {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--tone-tint) 80%, transparent);
   }
 
   .lightbox-button {
@@ -195,6 +331,75 @@
   .lightbox-button:focus-visible {
     outline-color: var(--tone-on-dark);
   }
+
+  /* Pinned to the middle of the picture's row, at the two edges of the screen. */
+  .lightbox-step {
+    position: absolute;
+    top: 50%;
+    width: 3rem;
+    height: 3rem;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-step-previous {
+    left: 1.25rem;
+  }
+
+  .lightbox-step-next {
+    right: 1.25rem;
+  }
+
+  /*
+   * On a phone the picture takes the whole width and nearly all the height.
+   * The count and close button float over its top edge, the step buttons over
+   * its sides, and the caption below is kept to a few short lines.
+   */
+  @media (max-width: 40rem) {
+    .lightbox-frame {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 1;
+      padding: 0.625rem 0.625rem 1.5rem 1rem;
+      background: linear-gradient(color-mix(in oklab, var(--night) 75%, transparent), transparent);
+    }
+
+    .lightbox-ground {
+      inset: 0;
+    }
+
+    .lightbox-step {
+      width: 2.75rem;
+      height: 2.75rem;
+      background: color-mix(in oklab, var(--night) 55%, transparent);
+    }
+
+    .lightbox-step-previous {
+      left: 0.5rem;
+    }
+
+    .lightbox-step-next {
+      right: 0.5rem;
+    }
+
+    .lightbox-caption {
+      height: 6rem;
+      padding: 0.5rem 1rem 0.75rem;
+    }
+
+    .lightbox-title {
+      font-size: 1.0625rem;
+    }
+
+    .lightbox-words {
+      margin-top: 0.125rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+  }
 }
 
 /* While the picture viewer is open, the page behind it holds still. */
@@ -205,6 +410,7 @@ html:has(dialog.lightbox[open]) {
 /*
  * Motion: one moment, once. The ribbon drops into place when the page opens.
  * Anyone who has asked their device for less motion sees it already hanging.
+ * Apart from that, only the picture viewer moves, and only when asked to.
  */
 @media (prefers-reduced-motion: no-preference) {
   .ribbon {
@@ -217,6 +423,20 @@ html:has(dialog.lightbox[open]) {
     }
     to {
       transform: translateY(0);
+    }
+  }
+
+  /* Motion that answers a person: a new picture in the viewer fades in. */
+  .lightbox-picture {
+    animation: picture-in 200ms ease-out both;
+  }
+
+  @keyframes picture-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 }

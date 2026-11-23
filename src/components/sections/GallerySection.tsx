@@ -9,7 +9,16 @@ export default function GallerySection() {
 
   return (
     <Section id="gallery" title={site.labels.gallery}>
-      <GalleryGrid items={gallery} />
+      <GalleryGrid
+        items={gallery}
+        words={{
+          openPicture: site.ui.openPicture,
+          pictureCount: site.ui.pictureCount,
+          closePicture: site.ui.closePicture,
+          previousPicture: site.ui.previousPicture,
+          nextPicture: site.ui.nextPicture,
+        }}
+      />
     </Section>
   );
 }
