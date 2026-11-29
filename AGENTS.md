@@ -31,6 +31,19 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   a button that copies it. That is all it will ever do.
 - No new package without saying which one, why, and what it loads.
 
+## The holding page and its hum
+
+While `ready` is false every address shows the holding page: a night road, and two lamps coming nearer.
+
+- It has one thing that listens. A visitor may press "Hum a note"; the page then hears the microphone, finds the
+  note, and brightens the star and the lamps. The sound is heard on the page only. Nothing is recorded, kept or
+  sent, and the page says so before the browser asks.
+- Whether a site in the owner's name should listen at all is the owner's decision. The switch is `holding.hum.on`
+  in `src/data/site.ts`: `false` takes the button off the page. It was set up switched on, as an offer; the owner may
+  strike it.
+- The code for it is `src/components/voice/Hum.tsx` and the two files in `src/engines/`. It adds no package.
+- The colours are two named schemes, Night and Daybreak, both mixed from the six `tone` values in `src/data/site.ts`.
+
 ## Never ask for a secret
 
 - Never ask anyone for a password, a sign-in code, a recovery code, a private key or a seed phrase. Not to help, not

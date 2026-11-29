@@ -1,18 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { site } from "@/data/site";
 import "./globals.css";
+import "./holding.css";
 
 /* Both typefaces are downloaded once, when the site is built, and then served
-   from this site itself. A visitor's browser never asks another server for them. */
-const display = Newsreader({
+   from this site itself. A visitor's browser never asks another server for them.
+   Fraunces is the voice: soft-shouldered, warm. Hanken Grotesk is for small plain words. */
+const display = Fraunces({
   variable: "--font-display-face",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
+  axes: ["opsz", "SOFT", "WONK"],
   display: "swap",
 });
 
@@ -22,12 +24,12 @@ const text = Hanken_Grotesk({
   display: "swap",
 });
 
-/* The tab icon is the bookmark, drawn from the same colours as the page and
-   written into the page itself, so it is not a file to fetch. */
+/* The tab icon is one star, drawn from the page's own colours and written
+   into the page itself, so it is not a file to fetch. */
 const mark =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<rect width="32" height="32" rx="6" fill="${site.tone.tint}"/>` +
-  `<path d="M11 0h10v25l-5-4-5 4z" fill="${site.tone.primary}"/></svg>`;
+  `<rect width="32" height="32" rx="7" fill="${site.tone.deep}"/>` +
+  `<path d="M16 3l2.2 10.8L29 16l-10.8 2.2L16 29l-2.2-10.8L3 16l10.8-2.2z" fill="${site.tone.onDarkSoft}"/></svg>`;
 
 export const metadata: Metadata = {
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
+  colorScheme: "dark light",
 };
 
 /* The colour family, handed to the stylesheet as six values. */
@@ -56,7 +58,13 @@ const tone = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={site.language} className={`${display.variable} ${text.variable} antialiased`} style={tone}>
+    <html
+      lang={site.language}
+      className={`${display.variable} ${text.variable} antialiased`}
+      style={tone}
+      data-first={site.firstScheme}
+      data-face={site.ready ? "site" : "holding"}
+    >
       <body className="relative flex min-h-svh flex-col bg-ground text-ink">
         <a
           href="#main"
@@ -64,12 +72,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           {site.ui.skip}
         </a>
-        <div className="ribbon-rail" aria-hidden="true">
-          <div className="frame">
-            <span className="ribbon" />
-          </div>
-        </div>
-        <SiteHeader />
+        {/* The holding page fills the screen by itself. The bookmark and the top row belong to the pages behind it. */}
+        {site.ready ? (
+          <>
+            <div className="ribbon-rail" aria-hidden="true">
+              <div className="frame">
+                <span className="ribbon" />
+              </div>
+            </div>
+            <SiteHeader />
+          </>
+        ) : null}
         <main id="main" className="flex flex-1 flex-col">
           {children}
         </main>

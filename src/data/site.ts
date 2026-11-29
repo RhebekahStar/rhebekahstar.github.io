@@ -3,8 +3,8 @@
  * To change what the site says, change the text between the quote marks below
  * and save. Nothing else needs touching.
  *
- *   site.ts     the name, the words, the links, the colours, and three switches
- *               (ready, indexable, supportAddress)
+ *   site.ts     the name, the words, the links, the colours, the holding page,
+ *               and the switches (ready, indexable, supportAddress, the first scheme)
  *   work.ts     the list of work (empty until someone fills it)
  *   gallery.ts  the list of pictures (empty until someone fills it)
  *
@@ -48,8 +48,12 @@ export interface Site {
   offer: Offer[];
   links: SiteLink[];
   tone: Tone;
+  /** Which scheme a visitor meets first: "night" always, or "device" to follow the device's own light or dark setting. */
+  firstScheme: "night" | "device";
   indexable: boolean;
   ready: boolean;
+  /** The preview's own address, linked from the holding page. Empty hides the link. */
+  previewUrl: string;
   supportAddress: string;
   supportNetwork: string;
   supportNote: string;
@@ -65,9 +69,19 @@ export interface Site {
   holding: {
     title: string;
     lines: string[];
+    /** The words on the link to the preview. */
+    seeIt: string;
+    /**
+     * The hum: a visitor may let the page hear a hummed note, and the sky
+     * answers. `on: false` takes it off the page. `rootHz` is the note the
+     * answer is tuned from, in hertz (146.83 is the D below middle C).
+     */
+    hum: { on: boolean; rootHz: number; ask: string; listening: string; promise: string; stop: string; refused: string };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
     gift: { line: string; by: { name: string; href: string } };
   };
+  /** The ribbon across the top of the preview. {name} is filled with a link to holding.gift.by. */
+  preview: { line: string };
   notFound: { title: string; line: string; back: string };
   footer: string;
   ui: {
@@ -91,7 +105,7 @@ export const site: Site = {
   /* Who the site speaks for, and the organisation that holds it. */
   name: "Rhebe",
   organisation: "RhebekahStar",
-  language: "en-GB",
+  language: "en-NZ",
 
   /* One line under the name. Empty until its owner writes it. */
   tagline: "",
@@ -113,19 +127,30 @@ export const site: Site = {
 
   /* The colour family. The whole site is drawn from these six values. */
   tone: {
-    primary: "#c026d3",
-    deep: "#701a75",
-    mid: "#a21caf",
-    tint: "#fae8ff",
-    onDark: "#e879f9",
-    onDarkSoft: "#f0abfc",
+    primary: "#5b4bc4",
+    deep: "#17143c",
+    mid: "#3f3596",
+    tint: "#dcd9f0",
+    onDark: "#f3b872",
+    onDarkSoft: "#f8d9a8",
   },
+
+  /*
+   * The two schemes, Night and Daybreak, are both drawn from the six values
+   * above. "night" shows the night sky first to everyone, which is the sky
+   * Rhebe described. "device" lets a device set to light open on Daybreak.
+   * Either way a visitor can change it from the dashboard.
+   */
+  firstScheme: "night",
 
   /* false = search engines are told not to list the site. Change to true when it should be found. */
   indexable: false,
 
   /* false = every address shows the one quiet holding page. Change to true to show the real sections. */
   ready: false,
+
+  /* Where the preview lives. The holding page links to it. Leave empty ("") to hide the link. */
+  previewUrl: "https://drasticstatic.github.io/rhebekahstar-preview/",
 
   /*
    * The owner's own wallet address, and the network it is on. The support panel
@@ -151,11 +176,25 @@ export const site: Site = {
 
   /* The holding page, shown while ready is false. */
   holding: {
-    title: "A place is being kept here.",
+    title: "A ride is on its way.",
     lines: [
-      "A website should sound like the person it speaks for, so this one waits for Rhebe.",
-      "Nothing is asked of anyone, and nothing is expected.",
+      "A place is being kept here for Rhebe.",
+      "There will be a silver car, a night road, and room for silence.",
     ],
+    seeIt: "See it being built",
+    /*
+     * The hum. The microphone is heard on the page only: nothing is recorded,
+     * kept or sent. Change `on` to false and it is gone from the holding page.
+     */
+    hum: {
+      on: true,
+      rootHz: 146.83,
+      ask: "Hum a note",
+      listening: "Listening. Hum, and the sky will answer.",
+      promise: "The microphone is heard on this page only. Nothing is recorded, kept or sent.",
+      stop: "Stop listening",
+      refused: "The microphone is not available here, and that is fine.",
+    },
     /* Leave {name} as it is: the site puts the link there. */
     gift: {
       line: "{name}, a friend, set this place up as a gift. Nothing here speaks for Rhebe yet, and Rhebe decides what stays.",
@@ -163,11 +202,16 @@ export const site: Site = {
     },
   },
 
+  /* The ribbon across the top of the preview. Leave {name} as it is: the site puts the link there. */
+  preview: {
+    line: "A preview. {name}, a friend, set this up as a gift. The words are a draft from one conversation, and Rhebe decides what stays.",
+  },
+
   /* The page shown for an address that does not exist. */
   notFound: {
-    title: "This page is not here.",
-    line: "The address may have changed, or it may never have been one.",
-    back: "Go to the front page",
+    title: "You have wandered off the road.",
+    line: "Nothing is at this address. The car will come back round.",
+    back: "Back to the road",
   },
 
   /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */

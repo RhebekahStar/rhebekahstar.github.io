@@ -1,22 +1,37 @@
 @import "tailwindcss";
 
 /*
- * Colour. No colour value is written in this file. The six --tone-* values
- * come from src/data/site.ts (layout.tsx puts them on the <html> element), and
- * everything below is mixed from them, once for light and once for dark.
+ * Colour: two schemes, Night and Daybreak. They are not a dark mode and a
+ * light mode of one design; each is a place of its own. Both are mixed from
+ * the six --tone-* values in src/data/site.ts (layout.tsx puts them on the
+ * <html> element), so changing those six changes the whole colour family.
+ *
+ * Night is what the page wears unless something says otherwise:
+ *   data-scheme="daybreak" on <html>   the visitor chose Daybreak
+ *   data-first="device" on <html>      the owner asked for the first scheme to
+ *                                      follow the device (src/data/site.ts)
+ * All of this is plain stylesheet, so the right scheme is on the page before
+ * any script runs and nothing flashes.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --ground: color-mix(in oklab, var(--tone-tint) 28%, white);
-  --surface: color-mix(in oklab, var(--tone-tint) 80%, white);
-  --ink: color-mix(in oklab, var(--tone-deep) 36%, black);
-  --ink-soft: color-mix(in oklab, var(--ink) 72%, var(--ground));
-  --accent: var(--tone-primary);
-  --accent-ink: var(--tone-mid);
-  --accent-shade: var(--tone-mid);
-  --rule: color-mix(in oklab, var(--tone-mid) 22%, var(--ground));
-  --night: color-mix(in oklab, var(--tone-deep) 50%, black);
+  --ground: color-mix(in oklab, var(--tone-deep) 34%, black);
+  --surface: color-mix(in oklab, var(--tone-deep) 86%, black);
+  --ink: color-mix(in oklab, var(--tone-tint) 58%, white);
+  --ink-soft: color-mix(in oklab, var(--ink) 70%, var(--ground));
+  --accent: var(--tone-on-dark);
+  --accent-ink: var(--tone-on-dark-soft);
+  --accent-shade: color-mix(in oklab, var(--tone-on-dark) 62%, var(--ground));
+  --on-accent: color-mix(in oklab, var(--tone-deep) 80%, black);
+  --rule: color-mix(in oklab, var(--ink) 18%, var(--ground));
+  --night: color-mix(in oklab, var(--tone-deep) 34%, black);
+
+  /* The sky, top to horizon. The canvas reads these four. */
+  --sky-0: color-mix(in oklab, var(--tone-deep) 16%, black);
+  --sky-1: color-mix(in oklab, var(--tone-deep) 48%, black);
+  --sky-2: var(--tone-deep);
+  --sky-3: color-mix(in oklab, var(--tone-deep) 62%, var(--tone-mid));
 
   /* How far the bookmark hangs down the page. */
   --ribbon-w: 2.25rem;
@@ -24,16 +39,43 @@
   --header-h: 4.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: var(--night);
-    --surface: color-mix(in oklab, var(--tone-deep) 64%, black);
-    --ink: color-mix(in oklab, var(--tone-tint) 90%, white);
-    --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--ground));
-    --accent: var(--tone-on-dark);
-    --accent-ink: var(--tone-on-dark-soft);
-    --accent-shade: var(--tone-primary);
-    --rule: color-mix(in oklab, var(--tone-on-dark) 24%, var(--ground));
+:root[data-scheme="daybreak"] {
+  color-scheme: light;
+
+  --ground: color-mix(in oklab, var(--tone-tint) 72%, white);
+  --surface: color-mix(in oklab, var(--tone-tint) 94%, white);
+  --ink: color-mix(in oklab, var(--tone-deep) 94%, black);
+  --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --accent: var(--tone-primary);
+  --accent-ink: var(--tone-mid);
+  --accent-shade: var(--tone-mid);
+  --on-accent: white;
+  --rule: color-mix(in oklab, var(--tone-mid) 26%, var(--ground));
+
+  --sky-0: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-primary));
+  --sky-1: var(--tone-tint);
+  --sky-2: #f3c9c4;
+  --sky-3: #f8e3b4;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-first="device"]:not([data-scheme]) {
+    color-scheme: light;
+
+    --ground: color-mix(in oklab, var(--tone-tint) 72%, white);
+    --surface: color-mix(in oklab, var(--tone-tint) 94%, white);
+    --ink: color-mix(in oklab, var(--tone-deep) 94%, black);
+    --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+    --accent: var(--tone-primary);
+    --accent-ink: var(--tone-mid);
+    --accent-shade: var(--tone-mid);
+    --on-accent: white;
+    --rule: color-mix(in oklab, var(--tone-mid) 26%, var(--ground));
+
+    --sky-0: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-primary));
+    --sky-1: var(--tone-tint);
+    --sky-2: #f3c9c4;
+    --sky-3: #f8e3b4;
   }
 }
 
