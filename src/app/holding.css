@@ -11,7 +11,7 @@
  */
 html[data-face="holding"] {
   --hum: 0;
-  --amber: #f3b872;
+  --amber: #f4b96e;
 }
 
 .holding {
@@ -22,15 +22,13 @@ html[data-face="holding"] {
   min-height: 100svh;
   overflow: clip;
   isolation: isolate;
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 70, "WONK" 0;
+  font-family: var(--font-sans);
   font-size: 1.125rem;
   line-height: 1.6;
 }
 
 .holding .instr {
   font-family: var(--font-sans);
-  font-variation-settings: normal;
   font-size: 0.9375rem;
 }
 
@@ -111,7 +109,7 @@ html[data-face="holding"] {
   height: 150vmax;
   transform: rotate(45deg);
   transform-origin: top right;
-  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--tone-tint) 36%, transparent), color-mix(in oklab, var(--tone-primary) 22%, transparent) 38%, transparent 68%);
+  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--tone-tint) 24%, transparent), color-mix(in oklab, var(--tone-on-dark-soft) 9%, transparent) 40%, transparent 68%);
   opacity: 0.5;
   filter: blur(12px);
 }
@@ -127,7 +125,7 @@ html[data-face="holding"] {
   box-shadow:
     0 0 10px 3px #fff,
     0 0 calc(34px + var(--hum) * 60px) calc(10px + var(--hum) * 22px) currentColor;
-  color: #cfd9ff;
+  color: #e4ecff;
 }
 
 .holding-ridge {
@@ -210,24 +208,38 @@ html[data-face="holding"] {
 }
 
 .holding-name {
-  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  color: var(--ink);
+}
+
+.holding-name .fermata-sign {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.95em;
+  fill: var(--accent);
+  font-size: 0.95rem;
 }
 
 .holding h1 {
-  max-width: 9ch;
+  max-width: 8em;
   margin-top: clamp(2rem, 9svh, 6rem);
-  font-size: clamp(2.8rem, 8.4vw, 6rem);
-  font-weight: 370;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(9vw, 15svh), 8.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.018em;
 }
 
 .holding-lines {
-  max-width: 30rem;
+  max-width: 31rem;
   margin-top: 2rem;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.36;
 }
 
 .holding-lines p + p {
@@ -260,10 +272,9 @@ html[data-face="holding"] {
   gap: 0.55rem;
   min-height: 2.9rem;
   padding: 0.6rem 1.45rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-variation-settings: normal;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
@@ -278,6 +289,7 @@ html[data-face="holding"] {
 .holding .btn-main {
   background: var(--accent);
   color: var(--on-accent);
+  box-shadow: 0 0 2.75rem color-mix(in oklab, var(--accent) 34%, transparent);
 }
 
 .holding .btn-main:hover {
@@ -356,16 +368,16 @@ html[data-face="holding"] :focus-visible {
   }
 
   @keyframes flickers {
-    0%, 100% { color: #cfd9ff; }
+    0%, 100% { color: #e4ecff; }
     12% { color: #ff6b87; }
-    19% { color: #cfd9ff; }
+    19% { color: #e4ecff; }
     34% { color: #62e3a4; }
-    41% { color: #cfd9ff; }
+    41% { color: #e4ecff; }
     58% { color: #5cc8ff; }
     63% { color: #ffb454; }
-    70% { color: #cfd9ff; }
+    70% { color: #e4ecff; }
     86% { color: #b391ff; }
-    92% { color: #cfd9ff; }
+    92% { color: #e4ecff; }
   }
 
   @keyframes drifts {

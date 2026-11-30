@@ -4,7 +4,7 @@
  * Sound is off until a visitor turns it on. Loading this file does nothing:
  * the audio is only made inside start(), which must be called from a click
  * or a key press. After that there is a low held tone, like one hummed note,
- * a soft struck note for each star, quiet voices that answer a singer, and a
+ * a soft struck note for each star, quiet voices that answer someone singing, and a
  * bell for the end of a sit.
  *
  * No framework here, and no sound files of its own. The one file it may

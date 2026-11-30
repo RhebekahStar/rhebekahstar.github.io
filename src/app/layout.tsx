@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { Sorts_Mill_Goudy, Ysabeau_Office } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { site } from "@/data/site";
@@ -9,27 +9,30 @@ import "./holding.css";
 
 /* Both typefaces are downloaded once, when the site is built, and then served
    from this site itself. A visitor's browser never asks another server for them.
-   Fraunces is the voice: soft-shouldered, warm. Hanken Grotesk is for small plain words. */
-const display = Fraunces({
+   Sorts Mill Goudy is the voice: a revival of Goudy Old Style of 1915, warm and
+   a little uneven. Ysabeau Office is for small plain words. */
+const display = Sorts_Mill_Goudy({
   variable: "--font-display-face",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
   display: "swap",
 });
 
-const text = Hanken_Grotesk({
+const text = Ysabeau_Office({
   variable: "--font-text-face",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-/* The tab icon is one star, drawn from the page's own colours and written
-   into the page itself, so it is not a file to fetch. */
+/* The tab icon is a fermata, the sign for "hold", drawn from the page's own
+   colours and written into the page itself, so it is not a file to fetch. */
 const mark =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<rect width="32" height="32" rx="7" fill="${site.tone.deep}"/>` +
-  `<path d="M16 3l2.2 10.8L29 16l-10.8 2.2L16 29l-2.2-10.8L3 16l10.8-2.2z" fill="${site.tone.onDarkSoft}"/></svg>`;
+  `<rect width="32" height="32" rx="3" fill="${site.tone.deep}"/>` +
+  `<path d="M4 23C4 13.6 9.2 7 16 7s12 6.6 12 16h-2.2C25.8 15.6 21.6 10.6 16 10.6S6.2 15.6 6.2 23z" fill="${site.tone.onDark}"/>` +
+  `<circle cx="16" cy="21" r="2.6" fill="${site.tone.onDark}"/></svg>`;
 
 export const metadata: Metadata = {
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,

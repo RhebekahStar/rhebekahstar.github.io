@@ -5,6 +5,8 @@
  * light mode of one design; each is a place of its own. Both are mixed from
  * the six --tone-* values in src/data/site.ts (layout.tsx puts them on the
  * <html> element), so changing those six changes the whole colour family.
+ * Night is ink and starlight; Daybreak is paper and a dark neutral ink. Text
+ * is never a tinted pastel, and there is no purple (DESIGN.md).
  *
  * Night is what the page wears unless something says otherwise:
  *   data-scheme="daybreak" on <html>   the visitor chose Daybreak
@@ -16,21 +18,22 @@
 :root {
   color-scheme: dark;
 
-  --ground: color-mix(in oklab, var(--tone-deep) 34%, black);
-  --surface: color-mix(in oklab, var(--tone-deep) 86%, black);
-  --ink: color-mix(in oklab, var(--tone-tint) 58%, white);
-  --ink-soft: color-mix(in oklab, var(--ink) 70%, var(--ground));
+  --ground: var(--tone-deep);
+  --surface: color-mix(in oklab, var(--tone-deep) 88%, var(--tone-mid));
+  --rule: color-mix(in oklab, var(--tone-deep) 66%, var(--tone-mid));
+  --ink: color-mix(in oklab, var(--tone-tint) 95%, var(--tone-deep));
+  --ink-soft: color-mix(in oklab, var(--ink) 76%, var(--ground));
+  --ink-note: color-mix(in oklab, var(--ink) 58%, var(--ground));
   --accent: var(--tone-on-dark);
   --accent-ink: var(--tone-on-dark-soft);
   --accent-shade: color-mix(in oklab, var(--tone-on-dark) 62%, var(--ground));
-  --on-accent: color-mix(in oklab, var(--tone-deep) 80%, black);
-  --rule: color-mix(in oklab, var(--ink) 18%, var(--ground));
-  --night: color-mix(in oklab, var(--tone-deep) 34%, black);
+  --on-accent: var(--tone-deep);
+  --night: var(--tone-deep);
 
-  /* The sky, top to horizon. The canvas reads these four. */
-  --sky-0: color-mix(in oklab, var(--tone-deep) 16%, black);
-  --sky-1: color-mix(in oklab, var(--tone-deep) 48%, black);
-  --sky-2: var(--tone-deep);
+  /* The drawn sky, top to horizon. The canvas reads these four. */
+  --sky-0: color-mix(in oklab, var(--tone-deep) 55%, black);
+  --sky-1: var(--tone-deep);
+  --sky-2: color-mix(in oklab, var(--tone-deep) 84%, var(--tone-mid));
   --sky-3: color-mix(in oklab, var(--tone-deep) 62%, var(--tone-mid));
 
   /* How far the bookmark hangs down the page. */
@@ -42,40 +45,44 @@
 :root[data-scheme="daybreak"] {
   color-scheme: light;
 
-  --ground: color-mix(in oklab, var(--tone-tint) 72%, white);
-  --surface: color-mix(in oklab, var(--tone-tint) 94%, white);
-  --ink: color-mix(in oklab, var(--tone-deep) 94%, black);
-  --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --ground: var(--tone-tint);
+  --surface: color-mix(in oklab, var(--tone-tint) 92%, var(--tone-mid));
+  --rule: color-mix(in oklab, var(--tone-tint) 76%, var(--tone-mid));
+  --ink: color-mix(in oklab, var(--tone-deep) 84%, var(--tone-mid));
+  --ink-soft: color-mix(in oklab, var(--ink) 78%, var(--ground));
+  --ink-note: color-mix(in oklab, var(--ink) 66%, var(--ground));
   --accent: var(--tone-primary);
   --accent-ink: var(--tone-mid);
   --accent-shade: var(--tone-mid);
-  --on-accent: white;
-  --rule: color-mix(in oklab, var(--tone-mid) 26%, var(--ground));
+  --on-accent: var(--tone-tint);
 
-  --sky-0: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-primary));
-  --sky-1: var(--tone-tint);
-  --sky-2: #f3c9c4;
-  --sky-3: #f8e3b4;
+  /* First light: blue-grey overhead, rose, then pale gold at the horizon. */
+  --sky-0: #9fb4c9;
+  --sky-1: #c4c7d0;
+  --sky-2: #e8cfc4;
+  --sky-3: #f8e2b6;
 }
 
 @media (prefers-color-scheme: light) {
   :root[data-first="device"]:not([data-scheme]) {
     color-scheme: light;
 
-    --ground: color-mix(in oklab, var(--tone-tint) 72%, white);
-    --surface: color-mix(in oklab, var(--tone-tint) 94%, white);
-    --ink: color-mix(in oklab, var(--tone-deep) 94%, black);
-    --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+    --ground: var(--tone-tint);
+    --surface: color-mix(in oklab, var(--tone-tint) 92%, var(--tone-mid));
+    --rule: color-mix(in oklab, var(--tone-tint) 76%, var(--tone-mid));
+    --ink: color-mix(in oklab, var(--tone-deep) 84%, var(--tone-mid));
+    --ink-soft: color-mix(in oklab, var(--ink) 78%, var(--ground));
+    --ink-note: color-mix(in oklab, var(--ink) 66%, var(--ground));
     --accent: var(--tone-primary);
     --accent-ink: var(--tone-mid);
     --accent-shade: var(--tone-mid);
-    --on-accent: white;
-    --rule: color-mix(in oklab, var(--tone-mid) 26%, var(--ground));
+    --on-accent: var(--tone-tint);
 
-    --sky-0: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-primary));
-    --sky-1: var(--tone-tint);
-    --sky-2: #f3c9c4;
-    --sky-3: #f8e3b4;
+    /* First light: blue-grey overhead, rose, then pale gold at the horizon. */
+    --sky-0: #9fb4c9;
+    --sky-1: #c4c7d0;
+    --sky-2: #e8cfc4;
+    --sky-3: #f8e2b6;
   }
 }
 
@@ -95,8 +102,8 @@
   --color-accent-ink: var(--accent-ink);
   --color-rule: var(--rule);
   --color-night: var(--night);
-  --font-display: var(--font-display-face), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-text-face), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-face), "Goudy Old Style", "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-text-face), Optima, Candara, "Segoe UI", system-ui, sans-serif;
 }
 
 @layer base {

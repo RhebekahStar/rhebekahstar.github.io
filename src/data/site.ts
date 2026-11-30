@@ -3,10 +3,23 @@
  * To change what the site says, change the text between the quote marks below
  * and save. Nothing else needs touching.
  *
- *   site.ts     the name, the words, the links, the colours, the holding page,
- *               and the switches (ready, indexable, supportAddress, the first scheme)
+ *   site.ts     the name, the colours, the holding page, and the switches
+ *               (ready, indexable, supportAddress, the first scheme)
+ *   session.ts  the ride: the three hours, the rules, when Rhebe drives
+ *   offering.ts how a ride is offered, and the way to write to Rhebe
+ *   sky.ts      the stars, their figures and the note for each
+ *   circles.ts  the groups that travel alongside
+ *   room.ts     the words in the Room
+ *   voice.ts    the sign-off, the quoted phrases, the root note and the listening switch
+ *   openings.ts the coming week's spaces (empty until Rhebe posts them)
+ *   finds.ts    the small hidden things, one switch each
+ *   dash.ts     the words on the dashboard and in the glovebox
  *   work.ts     the list of work (empty until someone fills it)
  *   gallery.ts  the list of pictures (empty until someone fills it)
+ *
+ * Lines marked `confirmed: false` came from one conversation and wait for
+ * Rhebe to read them. Changing one to true changes nothing a visitor sees; it
+ * is the record that Rhebe has said yes to those words.
  *
  * The about, offer and links lists below each hold an example line that starts
  * with two slashes (//). A line that starts with // is a note and does not show
@@ -29,7 +42,7 @@ export interface Offer {
 }
 
 export interface Tone {
-  /** The four shades of this home's colour family. */
+  /** The four shades of this home's colour family: an inky night blue and the paper of first light. No purple. */
   primary: string;
   deep: string;
   mid: string;
@@ -74,7 +87,7 @@ export interface Site {
     /**
      * The hum: a visitor may let the page hear a hummed note, and the sky
      * answers. `on: false` takes it off the page. `rootHz` is the note the
-     * answer is tuned from, in hertz (146.83 is the D below middle C).
+     * answer is tuned from (the same number as in voice.ts).
      */
     hum: { on: boolean; rootHz: number; ask: string; listening: string; promise: string; stop: string; refused: string };
     /** Who set the place up. {name} in the line is filled with a link to `by`. */
@@ -127,12 +140,12 @@ export const site: Site = {
 
   /* The colour family. The whole site is drawn from these six values. */
   tone: {
-    primary: "#5b4bc4",
-    deep: "#17143c",
-    mid: "#3f3596",
-    tint: "#dcd9f0",
-    onDark: "#f3b872",
-    onDarkSoft: "#f8d9a8",
+    primary: "#1f2a55", // ink-blue: the main action at daybreak
+    deep: "#04050b", // the night sky's darkest
+    mid: "#3b4a7a", // the sky near the horizon
+    tint: "#f4eee3", // paper at first light, and starlight on the night
+    onDark: "#f4b96e", // lamp amber: the light in the car
+    onDarkSoft: "#f9dcae", // lamp light at its edge
   },
 
   /*

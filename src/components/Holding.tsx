@@ -1,4 +1,5 @@
 import Hum from "@/components/voice/Hum";
+import Fermata from "@/components/Fermata";
 import { site } from "@/data/site";
 
 /**
@@ -31,7 +32,10 @@ export default function Holding() {
       </div>
 
       <div className="holding-words">
-        <p className="holding-name instr">{site.organisation}</p>
+        <p className="holding-name">
+          <Fermata />
+          {site.organisation}
+        </p>
         <h1>{title}</h1>
         <div className="holding-lines">
           {lines.map((line) => (
