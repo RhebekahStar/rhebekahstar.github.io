@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { site } from "@/data/site";
 import "./globals.css";
 import "./holding.css";
+import { PHONE_ICON } from "@/data/phone-icon";
 
 /* Both typefaces are downloaded once, when the site is built, and then served
    from this site itself. A visitor's browser never asks another server for them.
@@ -26,20 +27,26 @@ const text = Ysabeau_Office({
   display: "swap",
 });
 
-/* The tab icon is a fermata, the sign for "hold", drawn from the page's own
-   colours and written into the page itself, so it is not a file to fetch. */
-const mark =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<rect width="32" height="32" rx="3" fill="${site.tone.deep}"/>` +
-  `<path d="M4 23C4 13.6 9.2 7 16 7s12 6.6 12 16h-2.2C25.8 15.6 21.6 10.6 16 10.6S6.2 15.6 6.2 23z" fill="${site.tone.onDark}"/>` +
-  `<circle cx="16" cy="21" r="2.6" fill="${site.tone.onDark}"/></svg>`;
+/* The tab icon is the lamp star, light or dark by the device: one SVG holding both forms (Daybreak for a light tab,
+   Night for a dark one), and a 32 px pair for browsers that take a picture. The phone icon is one of three options
+   drawn from the Night banner's constellation: PHONE_ICON in src/data/phone-icon.ts says which (option 1 since
+   15 December 2026). The fermata that was the tab icon becomes the lab's mark. Each address carries the folder a
+   build is served from, as a static export does not add it to icons. */
+const ICON_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
   description: site.ready ? site.tagline || site.name : site.holding.title,
   /* Search engines: the switch is `indexable` in src/data/site.ts. */
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: [{ url: `data:image/svg+xml,${encodeURIComponent(mark)}`, type: "image/svg+xml" }] },
+  icons: {
+    icon: [
+      { url: `${ICON_BASE}/marks/lamp-star-light-or-dark.svg`, type: "image/svg+xml" },
+      { url: `${ICON_BASE}/marks/lamp-star-daybreak-32.png`, sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: `${ICON_BASE}/marks/lamp-star-night-32.png`, sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: [{ url: `${ICON_BASE}/apple-touch-icon-${PHONE_ICON}.png`, sizes: "180x180", type: "image/png" }],
+  },
   referrer: "no-referrer",
 };
 
